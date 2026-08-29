@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cortezrk.moodcast",
+      "sha256_cert_fingerprints": [
+        "39:7B:42:09:76:01:24:39:65:B9:97:E5:B4:EE:04:25:81:7F:F9:32:C9:8B:4D:B8:1B:8A:DB:38:9B:AD:77:88"
+      ]
+    }
+  }
+]
