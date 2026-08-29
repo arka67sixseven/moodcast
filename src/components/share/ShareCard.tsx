@@ -100,7 +100,7 @@ export function ShareCard({ entry }: { entry: ShareEntry }) {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative aspect-[1200/630] w-full max-w-3xl overflow-hidden rounded-3xl border border-line shadow-2xl shadow-black/40"
+        className="relative aspect-[3/4] w-full max-w-3xl overflow-hidden rounded-3xl border border-line shadow-2xl shadow-black/40 sm:aspect-[1200/630]"
       >
         <WeatherScene ref={sceneRef} params={entry.weather} />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5">
@@ -111,15 +111,15 @@ export function ShareCard({ entry }: { entry: ShareEntry }) {
             {formatDay(entry.date)}
           </div>
         </div>
-        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-6 sm:p-7">
+        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-5 sm:p-7">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h1 className="font-display text-3xl font-bold text-white sm:text-5xl">{entry.weather.label}</h1>
-              <p className="mt-1 max-w-lg text-sm text-slate-200 sm:text-base">{entry.weather.description}</p>
+              <h1 className="font-display text-2xl font-bold text-white sm:text-5xl">{entry.weather.label}</h1>
+              <p className="mt-1 max-w-lg text-xs text-slate-200 sm:text-base">{entry.weather.description}</p>
             </div>
             <div className="text-right">
-              <p className="font-display text-5xl font-bold text-white">{entry.weather.temperature}°</p>
-              <p className="text-xs text-slate-300 capitalize">{weatherEmoji[entry.weather.condition]} {entry.weather.condition}</p>
+              <p className="font-display text-4xl font-bold text-white sm:text-5xl">{entry.weather.temperature}°</p>
+              <p className="text-[11px] text-slate-300 capitalize sm:text-xs">{weatherEmoji[entry.weather.condition]} {entry.weather.condition}</p>
             </div>
           </div>
           {entry.tags.length > 0 && (
