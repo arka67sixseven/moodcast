@@ -24,6 +24,18 @@ export const metadata: Metadata = {
   },
   description:
     "Turn your daily mood into a living weather system. Check in, watch your personal climate, and see your emotional forecast.",
+  applicationName: "MoodCast",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/icon-180.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "MoodCast",
+    statusBarStyle: "black-translucent",
+  },
+  themeColor: "#0f1220",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
