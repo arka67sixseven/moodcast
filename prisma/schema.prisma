@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model AnonymousUser {
+  id        String      @id @default(cuid())
+  deviceId  String      @unique
+  alias     String?
+  createdAt DateTime    @default(now())
+  moods     MoodEntry[]
+}
+
+model MoodEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  user      AnonymousUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  moodScore Int
+  energy    Int
+  tags      String[]
+  note      String?
+  weather   String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, date])
+  @@index([userId, date])
+}

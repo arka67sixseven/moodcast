@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: moodcast-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: moodcast
+      POSTGRES_PASSWORD: moodcast_dev
+      POSTGRES_DB: moodcast
+    ports:
+      - "5432:5432"
+    volumes:
+      - moodcast_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moodcast -d moodcast"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  moodcast_pgdata:
