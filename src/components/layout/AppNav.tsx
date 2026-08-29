@@ -23,7 +23,7 @@ export function AppNav() {
           <span className="font-display text-lg font-bold tracking-tight">MoodCast</span>
         </Link>
 
-        <nav className="flex items-center gap-1 rounded-full border border-line bg-white/5 p-1">
+        <nav className="flex w-full items-center justify-center gap-1 rounded-full border border-line bg-white/5 p-1 sm:w-auto">
           {LINKS.map((l) => {
             const active = pathname.startsWith(l.href);
             return (
