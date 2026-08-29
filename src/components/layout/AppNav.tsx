@@ -15,7 +15,7 @@ export function AppNav() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink/70 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-10 lg:px-16">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-3 sm:h-16 sm:flex-nowrap sm:gap-y-0 sm:py-0 sm:px-10 lg:px-16">
         <Link href="/" className="flex items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 text-lg shadow-lg shadow-indigo-500/20">
             ☁️

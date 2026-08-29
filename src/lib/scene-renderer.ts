@@ -247,7 +247,9 @@ export class SceneRenderer {
     const p = this.params;
     ctx.save();
     ctx.translate(c.x, c.y);
-    ctx.scale(c.scale, c.scale);
+    // Shrink clouds on narrow canvases so they never dominate the scene.
+    const u = Math.min(1, Math.max(0.28, this.w / 880));
+    ctx.scale(c.scale * u, c.scale * u);
     ctx.globalAlpha = Math.min(1, c.opacity);
 
     // Tint by climate: warm white on bright days, slate grey in rain, leaden in storms.
